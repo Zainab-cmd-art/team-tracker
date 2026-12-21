@@ -1,0 +1,41 @@
+# Team Tracker on a VPS: the app, plus Caddy in front of it for automatic HTTPS.
+#   1. Point your domain's DNS A record at this server.
+#   2. cp .env.example .env    then set DOMAIN, ADMIN_EMAIL and ADMIN_PASSWORD
+#   3. docker compose up -d --build
+# Already running nginx or Traefik? Delete the caddy service and uncomment "ports" under app.
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+    volumes:
+      - tracker-data:/data
+    expose:
+      - "3000"
+    # ports:
+    #   - "127.0.0.1:3000:3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  tracker-data:
+  caddy-data:
+  caddy-config:

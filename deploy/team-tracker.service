@@ -1,0 +1,30 @@
+# Runs Team Tracker without Docker. Needs Node.js 22.13 or newer.
+#   sudo useradd --system --home /opt/team-tracker tracker
+#   sudo cp -r . /opt/team-tracker && sudo chown -R tracker:tracker /opt/team-tracker
+#   sudo cp deploy/team-tracker.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now team-tracker
+# Put nginx (deploy/nginx.conf) or Caddy in front of it for HTTPS.
+
+[Unit]
+Description=Team Tracker
+After=network.target
+
+[Service]
+Type=simple
+User=tracker
+Group=tracker
+WorkingDirectory=/opt/team-tracker
+EnvironmentFile=/opt/team-tracker/.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3000
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.js
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/team-tracker/data
+
+[Install]
+WantedBy=multi-user.target

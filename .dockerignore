@@ -1,0 +1,11 @@
+.git
+.claude
+.env
+.env.*
+data
+backups
+node_modules
+deploy
+*.md
+Dockerfile
+docker-compose.yml
