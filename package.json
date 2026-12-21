@@ -2,6 +2,7 @@
   "name": "team-tracker",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Self-hosted work hours and task tracker for engineering teams. No dependencies: Node 22.13+ with built-in SQLite.",
   "type": "module",
   "engines": {

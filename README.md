@@ -125,3 +125,7 @@ public/                the web app (plain HTML, CSS and JavaScript modules)
 scripts/               demo data, password reset, backup
 deploy/                Caddyfile, nginx example, systemd unit
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
